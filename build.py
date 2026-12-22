@@ -38,6 +38,9 @@ MIGU_URL = (
     'http://gslbserv.itv.cmvideo.cn/index.m3u8?channel-id=FifastbLive'
     '&Contentid={cid}&livemode=1&stbId=iptv'
 )
+MIGU_GROUP_MAP = {
+    '咪咕赛事': '赛事',
+}
 MIGU_SYNC_URLS = (
     'https://raw.githubusercontent.com/zhanlala/migu-iptv/main/channels.txt',
     'https://edgeone.gh-proxy.org/https://raw.githubusercontent.com/zhanlala/migu-iptv/main/channels.txt',
@@ -96,7 +99,8 @@ def normalize_proxy(prefix):
 
 def assemble_entries(bj_rows, migu_rows, segment='main', proxy=None, include_carousel=True, include_migu=True):
     proxy = normalize_proxy(proxy)
-    entries = []
+    uhd_4k = []
+    regular = []
     carousel = []
 
     for ch in bj_rows:
@@ -109,24 +113,26 @@ def assemble_entries(bj_rows, migu_rows, segment='main', proxy=None, include_car
             'logo': ch['logo'],
             'url': url,
         }
-        if ch['group'] == '轮播':
+        if ch['group'] == '4K':
+            uhd_4k.append(item)
+        elif ch['group'] == '轮播':
             if include_carousel:
                 carousel.append(item)
         else:
-            entries.append(item)
+            regular.append(item)
 
+    migu = []
     if include_migu:
         for ch in migu_rows:
-            entries.append({
-                'group': ch['group'],
+            migu.append({
+                'group': MIGU_GROUP_MAP.get(ch['group'], ch['group']),
                 'name': ch['name'],
                 'tvg': ch['name'],
                 'logo': ch['logo'],
                 'url': MIGU_URL.format(cid=ch['cid']),
             })
 
-    entries.extend(carousel)
-    return entries
+    return uhd_4k + migu + regular + carousel
 
 
 def build_variant(basename, bj_rows, migu_rows, segment='main', proxy=None, include_carousel=True, include_migu=True):

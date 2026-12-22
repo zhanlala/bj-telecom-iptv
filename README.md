@@ -6,13 +6,13 @@
 
 | 分组 | 数量 | 说明 |
 |---|---:|---|
-| 4K超高清 | 22 | CCTV4K（50P/普通）、北京卫视4K（50P/AC3 & SDR）、求索纪录4K（50P/AC3）、13 省卫视 4K（含 2026-12-18 新开天津/辽宁/重庆/江西/贵州卫视4K）、北京IPTV4K超清、爱上4K |
+| 4K | 22 | CCTV4K（50P/普通）、北京卫视4K（50P/AC3 & SDR）、求索纪录4K（50P/AC3）、13 省卫视 4K（含 2026-12-18 新开天津/辽宁/重庆/江西/贵州卫视4K）、北京IPTV4K超清、爱上4K |
+| 咪咕 | 7 | 至臻视界4K、咪视界4K、咪视界3D、睛彩竞技/篮球/青少/广场舞（移动直连 HLS） |
+| 赛事 | 38 | 咪咕直播 01–38（有比赛时直播，平时轮播） |
 | 央视 | 29 | CCTV1–17 高清、CCTV5+ 高清、CCTV4 欧/美、CGTN 6 台高清、CETV1 高清、CETV2/4 |
 | 北京 | 17 | BRTV 9 台高清、BTV 国际高清、房山/朝阳/密云/门头沟/通州/平谷高清、延庆 |
 | 卫视 | 35 | 24 个高清省卫视 + 11 个无 1080p 高清的省卫视/教育台（含四川卫视、云南/广西/陕西/山西/内蒙古/青海/海南/厦门/三沙/山东教育） |
-| 特色频道 | 19 | 重温经典、金鹰纪实、四海钓鱼、中国天气、中国交通、证券服务、CHC动作电影、环球旅游、睛彩 4 台（组播高清版，免改 hosts）、北京IPTV 淘系列 5 台、金鹰卡通、嘉佳卡通 |
-| 咪咕 | 7 | 至臻视界4K、咪视界4K、咪视界3D、睛彩竞技/篮球/青少/广场舞（移动直连 HLS） |
-| 咪咕赛事 | 38 | 咪咕直播 01–38（有比赛时直播，平时轮播） |
+| 特色 | 19 | 重温经典、金鹰纪实、四海钓鱼、中国天气、中国交通、证券服务、CHC动作电影、环球旅游、睛彩 4 台（组播高清版，免改 hosts）、北京IPTV 淘系列 5 台、金鹰卡通、嘉佳卡通 |
 | 轮播 | 33 | 轮播-收视指南 至 轮播-星影（位于末尾分组，可用 `--no-carousel` 剔除） |
 
 ## 订阅地址（国内直连）
@@ -59,16 +59,20 @@ python build.py --segment alt --proxy http://192.168.1.1:4022/rtp/ -o my-alt
 
 ## 北京电信播放咪咕频道必做设置
 
-列表中的 45 个咪咕频道（`咪咕` 与 `咪咕赛事` 分组）直连中国移动服务器，不经过第三方中转。在**北京电信宽带**下，`cache.ott.fifalive.itv.cmvideo.cn` 默认会被解析为 `1.1.1.1` 导致无法播放，需在路由器（OpenWrt dnsmasq / AdGuard Home / OpenClash）或本机 hosts 中把该域名指向移动异网 CDN IP：
+列表中的 45 个咪咕频道（`咪咕` 与 `赛事` 分组）直连中国移动服务器，不经过第三方中转。在**北京电信宽带**下，`cache.ott.fifalive.itv.cmvideo.cn` 默认会被解析为 `1.1.1.1` 导致无法播放，需在路由器（OpenWrt dnsmasq / AdGuard Home / OpenClash）或本机 hosts 中把该域名指向移动异网 CDN IP：
 
 ```bash
 python build.py --find-ip          # 一键查出当前北京电信网络最快的移动 CDN IP
 python build.py --check-migu       # 批量检查 45 个咪咕频道是否可播
 ```
 
-路由器 / Windows / Clash 详细图文配置步骤请参考 [zhanlala/migu-iptv](https://github.com/zhanlala/migu-iptv)。
+- **普通家用路由器（小米 / TP-Link / 华为 / 华硕等）组播与 Hosts 详细步骤及脚本**，请直接阅读 [**ROUTER_GUIDE.md**](ROUTER_GUIDE.md)，配套脚本位于 `scripts/`：
+  - [`scripts/migu_dns_proxy.py`](scripts/migu_dns_proxy.py)：零依赖纯 Python 局域网 DNS 转发器（适配 TP-Link / 未开 SSH 小米等不能改 hosts 的路由器）
+  - [`scripts/xiaomi_migu_hosts.sh`](scripts/xiaomi_migu_hosts.sh)：小米/红米原厂固件解锁 SSH 后一键持久化 hosts（含可选 `rtp2httpd`/`udpxy` 自启）
+  - [`scripts/set_windows_hosts.ps1`](scripts/set_windows_hosts.ps1)：Windows 一键写入 / 自动测速更新 / 清理咪咕 hosts
+- 手机 / 电视 Clash 覆写图文步骤可参考 [zhanlala/migu-iptv](https://github.com/zhanlala/migu-iptv)。
 
-> 提示：`特色频道` 分组中的 4 个 `睛彩*(组播)` 走北京电信本地组播，无需改 hosts；`咪咕` 分组中的同名频道走移动 HLS，两者互为备份。
+> 提示：`特色` 分组中的 4 个 `睛彩*(组播)` 走北京电信本地组播，无需改 hosts；`咪咕` 分组中的同名频道走移动 HLS，两者互为备份。
 
 ## 维护脚本
 
