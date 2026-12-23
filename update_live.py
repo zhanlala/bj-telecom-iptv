@@ -65,7 +65,7 @@ def detect_exit_isp():
     except Exception:
         return '云端/未知出口'
 
-# 8 大高质运营商原盘区域池（按北京电信用户亲和度排序，纯电信同网为主 + 北京联通补全北京本地台）
+# 8 大高质运营商原盘区域池（按北京电信用户亲和度排序：全国纯电信同网优先，北京联通兜底北京本地台）
 REGIONS = [
     {
         'name': '北京电信',
@@ -97,23 +97,8 @@ REGIONS = [
         ],
     },
     {
-        'name': '北京联通',
-        'priority': 2,
-        'use_local_bj_template': False,
-        'template_urls': [
-            'https://raw.githubusercontent.com/Wind5170/IPTV/main/output/limited/%E5%8C%97%E4%BA%AC%E8%81%94%E9%80%9A.m3u',
-            'https://raw.githubusercontent.com/q1017673817/iptvz/main/txt/%E5%8C%97%E4%BA%AC%E8%81%94%E9%80%9A.txt',
-            'https://raw.githubusercontent.com/xcpab/iptvzu/main/txt/%E5%8C%97%E4%BA%AC%E8%81%94%E9%80%9A.txt',
-        ],
-        'node_urls': [
-            ('Wind5170/precise', 'https://raw.githubusercontent.com/Wind5170/IPTV/main/ip/%E5%8C%97%E4%BA%AC%E8%81%94%E9%80%9A_ip_precise.txt', 8),
-            ('q1017673817/ip', 'https://raw.githubusercontent.com/q1017673817/iptvz/main/ip/%E5%8C%97%E4%BA%AC%E8%81%94%E9%80%9A_ip.txt', 8),
-            ('xcpab/good', 'https://raw.githubusercontent.com/xcpab/iptvzu/main/ip/good_%E5%8C%97%E4%BA%AC%E8%81%94%E9%80%9A_ip.txt', 8),
-        ],
-    },
-    {
         'name': '上海电信',
-        'priority': 3,
+        'priority': 2,
         'use_local_bj_template': False,
         'template_urls': [
             'https://raw.githubusercontent.com/Wind5170/IPTV/main/output/limited/%E4%B8%8A%E6%B5%B7%E7%94%B5%E4%BF%A1.m3u',
@@ -128,12 +113,12 @@ REGIONS = [
     },
     {
         'name': '江苏电信',
-        'priority': 4,
+        'priority': 3,
         'use_local_bj_template': False,
         'template_urls': [
+            'https://raw.githubusercontent.com/q1017673817/iptvz/main/txt/%E6%B1%9F%E8%8B%8F%E7%94%B5%E4%BF%A1.txt',
             'https://raw.githubusercontent.com/Wind5170/IPTV/main/output/limited/%E6%B1%9F%E8%8B%8F%E7%94%B5%E4%BF%A1.m3u',
             'https://raw.githubusercontent.com/xcpab/iptvzu/main/txt/%E6%B1%9F%E8%8B%8F%E7%94%B5%E4%BF%A1.txt',
-            'https://raw.githubusercontent.com/q1017673817/iptvz/main/txt/%E6%B1%9F%E8%8B%8F%E7%94%B5%E4%BF%A1.txt',
         ],
         'node_urls': [
             ('Wind5170/precise', 'https://raw.githubusercontent.com/Wind5170/IPTV/main/ip/%E6%B1%9F%E8%8B%8F%E7%94%B5%E4%BF%A1_ip_precise.txt', 8),
@@ -143,12 +128,12 @@ REGIONS = [
     },
     {
         'name': '浙江电信',
-        'priority': 5,
+        'priority': 4,
         'use_local_bj_template': False,
         'template_urls': [
+            'https://raw.githubusercontent.com/q1017673817/iptvz/main/txt/%E6%B5%99%E6%B1%9F%E7%94%B5%E4%BF%A1.txt',
             'https://raw.githubusercontent.com/Wind5170/IPTV/main/output/limited/%E6%B5%99%E6%B1%9F%E7%94%B5%E4%BF%A1.m3u',
             'https://raw.githubusercontent.com/xcpab/iptvzu/main/txt/%E6%B5%99%E6%B1%9F%E7%94%B5%E4%BF%A1.txt',
-            'https://raw.githubusercontent.com/q1017673817/iptvz/main/txt/%E6%B5%99%E6%B1%9F%E7%94%B5%E4%BF%A1.txt',
         ],
         'node_urls': [
             ('Wind5170/precise', 'https://raw.githubusercontent.com/Wind5170/IPTV/main/ip/%E6%B5%99%E6%B1%9F%E7%94%B5%E4%BF%A1_ip_precise.txt', 8),
@@ -158,7 +143,7 @@ REGIONS = [
     },
     {
         'name': '广东电信',
-        'priority': 6,
+        'priority': 5,
         'use_local_bj_template': False,
         'template_urls': [
             'https://raw.githubusercontent.com/Wind5170/IPTV/main/output/limited/%E5%B9%BF%E4%B8%9C%E7%94%B5%E4%BF%A1.m3u',
@@ -173,7 +158,7 @@ REGIONS = [
     },
     {
         'name': '四川电信',
-        'priority': 7,
+        'priority': 6,
         'use_local_bj_template': False,
         'template_urls': [
             'https://raw.githubusercontent.com/Wind5170/IPTV/main/output/limited/%E5%9B%9B%E5%B7%9D%E7%94%B5%E4%BF%A1.m3u',
@@ -184,6 +169,21 @@ REGIONS = [
             ('Wind5170/precise', 'https://raw.githubusercontent.com/Wind5170/IPTV/main/ip/%E5%9B%9B%E5%B7%9D%E7%94%B5%E4%BF%A1_ip_precise.txt', 8),
             ('q1017673817/ip', 'https://raw.githubusercontent.com/q1017673817/iptvz/main/ip/%E5%9B%9B%E5%B7%9D%E7%94%B5%E4%BF%A1_ip.txt', 8),
             ('xcpab/good', 'https://raw.githubusercontent.com/xcpab/iptvzu/main/ip/good_%E5%9B%9B%E5%B7%9D%E7%94%B5%E4%BF%A1_ip.txt', 8),
+        ],
+    },
+    {
+        'name': '北京联通',
+        'priority': 7,
+        'use_local_bj_template': False,
+        'template_urls': [
+            'https://raw.githubusercontent.com/Wind5170/IPTV/main/output/limited/%E5%8C%97%E4%BA%AC%E8%81%94%E9%80%9A.m3u',
+            'https://raw.githubusercontent.com/q1017673817/iptvz/main/txt/%E5%8C%97%E4%BA%AC%E8%81%94%E9%80%9A.txt',
+            'https://raw.githubusercontent.com/xcpab/iptvzu/main/txt/%E5%8C%97%E4%BA%AC%E8%81%94%E9%80%9A.txt',
+        ],
+        'node_urls': [
+            ('Wind5170/precise', 'https://raw.githubusercontent.com/Wind5170/IPTV/main/ip/%E5%8C%97%E4%BA%AC%E8%81%94%E9%80%9A_ip_precise.txt', 8),
+            ('q1017673817/ip', 'https://raw.githubusercontent.com/q1017673817/iptvz/main/ip/%E5%8C%97%E4%BA%AC%E8%81%94%E9%80%9A_ip.txt', 8),
+            ('xcpab/good', 'https://raw.githubusercontent.com/xcpab/iptvzu/main/ip/good_%E5%8C%97%E4%BA%AC%E8%81%94%E9%80%9A_ip.txt', 8),
         ],
     },
 ]
@@ -197,13 +197,22 @@ def fetch_text(url, timeout=10):
 
 
 def is_public_host(host_port):
-    host = host_port.split(':', 1)[0].strip().lower()
-    if not host or host in ('localhost', 'ipipip'):
+    if ':' not in host_port:
+        return False
+    host, port_s = host_port.rsplit(':', 1)
+    host = host.strip().lower()
+    if not port_s.isdigit() or not (1 <= int(port_s) <= 65535):
+        return False
+    if not host or '.' not in host or host in ('localhost', 'ipipip'):
         return False
     if host.startswith(('10.', '127.', '192.168.', '225.', '239.', '233.', '238.', '224.', '0.', '169.254.')):
         return False
     if re.match(r'^172\.(1[6-9]|2\d|3[01])\.', host):
         return False
+    if re.match(r'^[\d.]+$', host):
+        parts = host.split('.')
+        if len(parts) != 4 or any(not p.isdigit() or int(p) > 255 for p in parts):
+            return False
     return True
 
 
@@ -635,11 +644,19 @@ def extract_rtp_suffix(url):
     return m.group(1), m.group(2)
 
 
+def is_sd_raw_name(raw_name):
+    return bool(re.search(r'(?:标清|\bSD\b|576p|480p)', raw_name, flags=re.I))
+
+
 def load_region_data(reg_cfg, bj_rows, matcher):
     """加载区域候选主机列表与频道->[(mode, multicast_addr)]模板映射。"""
     host_votes = Counter()
     ch_paths = defaultdict(list)  # canonical_ch -> list of (mode, addr)
+    ch_is_sd = {}
     seen_ch_addr = defaultdict(set)
+    cctv1_refs_hd = []
+    cctv1_refs_sd = []
+    seen_ref_addr = set()
 
     if reg_cfg['use_local_bj_template']:
         for ch in bj_rows:
@@ -647,6 +664,14 @@ def load_region_data(reg_cfg, bj_rows, matcher):
                 continue
             ch_paths[ch['name']].append(('rtp', ch['main']))
             seen_ch_addr[ch['name']].add(ch['main'])
+            if ch['name'] == 'CCTV1综合':
+                for addr in (ch['main'], ch.get('alt')):
+                    if addr and addr not in seen_ref_addr:
+                        seen_ref_addr.add(addr)
+                        cctv1_refs_hd.append(('rtp', addr))
+            elif ch['name'] == 'BRTV北京卫视' and ch['main'] not in seen_ref_addr:
+                seen_ref_addr.add(ch['main'])
+                cctv1_refs_hd.append(('rtp', ch['main']))
 
     ch_group = {ch['name']: ch['group'] for ch in bj_rows}
     for turl in reg_cfg['template_urls']:
@@ -663,10 +688,26 @@ def load_region_data(reg_cfg, bj_rows, matcher):
                 if not target:
                     continue
                 mode, addr = rtp
+                sd_flag = is_sd_raw_name(raw_name)
+                if target == 'CCTV1综合' and addr not in seen_ref_addr:
+                    seen_ref_addr.add(addr)
+                    if sd_flag:
+                        cctv1_refs_sd.append((mode, addr))
+                    else:
+                        cctv1_refs_hd.append((mode, addr))
                 max_p = 2 if ch_group.get(target) == '4K' else 1
-                if addr not in seen_ch_addr[target] and len(ch_paths[target]) < max_p:
-                    seen_ch_addr[target].add(addr)
-                    ch_paths[target].append((mode, addr))
+                if addr not in seen_ch_addr[target]:
+                    if len(ch_paths[target]) < max_p:
+                        if sd_flag and ch_paths[target]:
+                            continue
+                        seen_ch_addr[target].add(addr)
+                        ch_paths[target].append((mode, addr))
+                        ch_is_sd[target] = sd_flag
+                    elif max_p == 1 and ch_is_sd.get(target) and not sd_flag:
+                        # 用非标清路径替换先读到的标清路径
+                        seen_ch_addr[target].add(addr)
+                        ch_paths[target][0] = (mode, addr)
+                        ch_is_sd[target] = False
         except Exception as e:
             print(f'[{reg_cfg["name"]}] 模板拉取失败 {turl.split("/")[-1]}: {e}', flush=True)
 
@@ -687,14 +728,17 @@ def load_region_data(reg_cfg, bj_rows, matcher):
         except Exception:
             pass
 
-    # 选择基准测试频道（优先 CCTV1综合，其次 BRTV北京卫视）
-    ref_paths = ch_paths.get('CCTV1综合') or ch_paths.get('BRTV北京卫视') or next(iter(ch_paths.values()), [])
+    # 选择基准测试频道（优先收集最多 4 条 CCTV1综合 路径以防首条误踩标清，其次 BRTV北京卫视）
+    ref_paths = (cctv1_refs_hd + cctv1_refs_sd)[:4]
+    if not ref_paths:
+        ref_paths = ch_paths.get('CCTV1综合') or ch_paths.get('BRTV北京卫视') or next(iter(ch_paths.values()), [])
+        ref_paths = ref_paths[:4]
     return {
         'cfg': reg_cfg,
         'candidates': [hp for hp, _ in host_votes.most_common(12)],
         'host_votes': host_votes,
         'ch_paths': ch_paths,
-        'ref_paths': ref_paths[:2],
+        'ref_paths': ref_paths,
     }
 
 
@@ -703,41 +747,59 @@ def screen_region_hosts(reg_data, min_ratio=0.70, max_hosts=2):
     name = reg_data['cfg']['name']
     ref_paths = reg_data['ref_paths']
     if not ref_paths or not reg_data['candidates']:
-        return [], []
+        return [], [], []
 
     live_nodes = []
     tier2_nodes = []
+    rejected_nodes = []
 
     def test_one(hp):
         best_res = None
         best_mode = ref_paths[0][0]
         got_503 = False
+        zero_fail_count = 0
+        last_err = '拉流失败'
         for mode, addr in ref_paths:
+            path_zero_fail = False
             # 先按模板 mode，若 400/404 再试另一 mode
             for m_try in (mode, 'udp' if mode == 'rtp' else 'rtp'):
                 url = f'http://{hp}/{m_try}/{addr}'
                 res = probe_ts_stream(url, sample_bytes=1048576, timeout=3.0, max_read_sec=2.8, use_ffprobe=True)
                 if res['ok']:
-                    # 如果有两个参考路径（比如一标清一高清），挑码率更高的那条评价该节点
-                    if best_res is None or res['stream_br'] > best_res['stream_br']:
+                    # 多个参考路径时，优先真 1080p 高清，其次按原盘码率择优
+                    if best_res is None or (res['height'] >= 1000, res['stream_br']) > (best_res['height'] >= 1000, best_res['stream_br']):
                         best_res = res
                         best_mode = m_try
                     break
+                last_err = res.get('detail') or last_err
                 if res['status'] == 503:
                     got_503 = True
                     break
                 if res['status'] in (400, 404):
                     continue
+                if res['status'] == 0:
+                    path_zero_fail = True
                 break
-            if best_res and best_res['stream_br'] >= 6.0:
+            if best_res and best_res['stream_br'] >= 6.0 and (best_res['height'] == 0 or best_res['height'] >= 1000):
                 break
+            if got_503 and not best_res:
+                break
+            if path_zero_fail and not best_res:
+                zero_fail_count += 1
+                if zero_fail_count >= 2:
+                    break
         if best_res:
             return hp, 'live', best_mode, best_res
         if got_503:
             return hp, 'busy_503', ref_paths[0][0], {'detail': 'HTTP 503 Client limit'}
-        if name == '北京电信' and check_udpxy_status_page(hp):
-            return hp, 'busy_503', 'rtp', {'detail': 'status alive'}
-        return hp, 'dead', None, {}
+        # 严禁 /status-only 假在线进入 live 或 tier2；仅对北京电信超时节点检测 /status 用于排错标注
+        fake_online = False
+        reason = last_err
+        if name == '北京电信' and any(k in last_err.lower() for k in ('timed out', 'timeout', 'short')):
+            if check_udpxy_status_page(hp):
+                fake_online = True
+                reason = '假在线（/status 200 但拉流无视频，已拦截）'
+        return hp, 'dead', None, {'detail': reason, 'fake_online': fake_online}
 
     with ThreadPoolExecutor(max_workers=6) as pool:
         for hp, kind, mode, res in pool.map(test_one, reg_data['candidates']):
@@ -747,12 +809,16 @@ def screen_region_hosts(reg_data, min_ratio=0.70, max_hosts=2):
                 ttfb = res['ttfb_ms']
                 h = res['height']
                 # 硬画质门槛：拒绝低码残血（<4.5M）、非高清（ffprobe<1000p）、慢延迟（>2500ms）、卡顿（ratio<min_ratio）
-                passed = (
-                    ttfb <= 2500
-                    and (br >= 4.5 or (br == 0 and h >= 1000))
-                    and (h == 0 or h >= 1000)
-                    and ratio >= min_ratio
-                )
+                reasons = []
+                if ttfb > 2500:
+                    reasons.append(f'ttfb={ttfb}ms > 2500ms')
+                if not (br >= 4.5 or (br == 0 and h >= 1000)):
+                    reasons.append(f'br={br:.1f}M < 4.5M')
+                if h > 0 and h < 1000:
+                    reasons.append(f'h={h}p < 1000p')
+                if ratio < min_ratio:
+                    reasons.append(f'ratio={ratio:.2f} < {min_ratio:.2f}')
+                passed = len(reasons) == 0
                 tag = 'PASS' if passed else 'DROP'
                 res_str = f'{res["width"]}x{h} {res["fps"]:.0f}p {res["vcodec"]}' if h else 'no-ffprobe'
                 print(
@@ -769,6 +835,13 @@ def screen_region_hosts(reg_data, min_ratio=0.70, max_hosts=2):
                         'votes': reg_data['host_votes'][hp],
                         **res,
                     })
+                else:
+                    rejected_nodes.append({
+                        'region': name,
+                        'host': hp,
+                        'kind': 'DROP',
+                        'reason': '画质/速度未达标（' + ', '.join(reasons) + '）',
+                    })
             elif kind == 'busy_503':
                 tier2_nodes.append({
                     'region': name,
@@ -776,13 +849,25 @@ def screen_region_hosts(reg_data, min_ratio=0.70, max_hosts=2):
                     'host': hp,
                     'mode': mode,
                     'votes': reg_data['host_votes'][hp],
-                    'detail': res.get('detail', 'busy_503'),
+                    'detail': res.get('detail', 'HTTP 503 Client limit'),
                 })
                 print(f'[{name}] TIER2 {hp:25} | {res.get("detail")}', flush=True)
+            else:
+                rkind = 'FAKE_ONLINE' if res.get('fake_online') else 'DEAD'
+                rdetail = res.get('detail', '拉流失败')
+                rejected_nodes.append({
+                    'region': name,
+                    'host': hp,
+                    'kind': rkind,
+                    'reason': rdetail,
+                })
+                if rkind == 'FAKE_ONLINE':
+                    print(f'[{name}] BLOCK {hp:25} | {rdetail}', flush=True)
 
     # 按：码率档位（高码优先） -> 实时比达标 -> 低延迟排序
     live_nodes.sort(key=lambda n: (-round(n['stream_br'] / 1.5), -min(n['ratio'], 1.2), n['ttfb_ms']))
-    return live_nodes[:max_hosts], tier2_nodes
+    tier2_nodes.sort(key=lambda n: -n['votes'])
+    return live_nodes[:max_hosts], tier2_nodes, rejected_nodes
 
 
 # ---------------- 阶段二：频道级码率/分辨率/速度严选 ----------------
@@ -1093,7 +1178,7 @@ def build_bj_public_udpxy(bj_rows, migu_rows, bj_live, bj_tier2, max_udpxy=2):
     return {'kept_old': False, 'nodes': chosen, 'total_entries': len(entries)}
 
 
-def write_status_md(region_live_nodes, bj_tier2, selected, live_res, bj_pub_res, min_ratio, exit_isp, active_regions):
+def write_status_md(region_live_nodes, bj_tier2, selected, live_res, bj_pub_res, min_ratio, exit_isp, active_regions, region_rejected, region_cand_counts, region_tier2_counts):
     now_str = datetime.datetime.now(BJT).strftime('%Y-%m-%d %H:%M:%S CST (UTC+8)')
     fp_status = f'已启用 (`{os.path.basename(FFPROBE_BIN)}`)' if FFPROBE_BIN else '未安装（使用纯 Python MPEG-TS PCR 码率校验）'
     lines = [
@@ -1132,7 +1217,7 @@ def write_status_md(region_live_nodes, bj_tier2, selected, live_res, bj_pub_res,
         '| 区域 | 节点前缀 | 首字节延迟 | 实测下载 | 原盘码率(PCR) | 实时比 | 基准流画质 |',
         '|---|---|---:|---:|---:|---:|---|',
     ])
-    for reg in REGIONS:
+    for reg in active_regions:
         rname = reg['name']
         for n in region_live_nodes.get(rname, []):
             q = f'{n["width"]}x{n["height"]} {n["fps"]:.0f}p {n["vcodec"]}/{n["acodec"]}' if n['height'] else 'MPEG-TS (PCR)'
@@ -1165,10 +1250,63 @@ def write_status_md(region_live_nodes, bj_tier2, selected, live_res, bj_pub_res,
     if bj_pub_res.get('nodes'):
         n0 = bj_pub_res['nodes'][0]
         is_live = 'speed_mbps' in n0
-        st = f'实时出流 {n0["speed_mbps"]:.1f} Mbps / {n0["ttfb_ms"]} ms' if is_live else f'Tier2 在线/晚高峰满载 ({n0.get("detail", "503")})'
+        st = f'实时出流 {n0["speed_mbps"]:.1f} Mbps / {n0["ttfb_ms"]} ms' if is_live else f'Tier2 真实节点满载 ({n0.get("detail", "HTTP 503 Client limit")})'
         lines.append(f'- 使用节点：`http://{n0["host"]}/{n0["mode"]}/`（{st}），含全量 155 台北京电信 + 咪咕 45 台（合计 {bj_pub_res["total_entries"]} 条）。')
     else:
         lines.append('> 本轮未检测到北京电信公网节点，已保留上一次可用列表。')
+
+    lines.extend([
+        '',
+        '## 5. 本轮自动拦截/未通过节点（实测排错记录）',
+        '',
+        '所有节点均经真实拉取 MPEG-TS 视频流核验，严禁仅 `/status` 200 的“假在线”节点混入任何列表。',
+        '',
+    ])
+
+    bj_rej = region_rejected.get('北京电信', [])
+    if bj_tier2 or bj_rej:
+        lines.extend([
+            '### 北京电信未入选节点明细',
+            '',
+            '| 节点 | 状态 | 实测原因 |',
+            '|---|---|---|',
+        ])
+        for n in bj_tier2:
+            lines.append(f'| `{n["host"]}` | TIER2 满载 | {n.get("detail", "HTTP 503 Client limit")}（仅作 `udpxy-public` 兜底，不入 `live`） |')
+        for r in bj_rej:
+            tag = '已拦截（假在线）' if r['kind'] == 'FAKE_ONLINE' else ('画质/速度淘汰' if r['kind'] == 'DROP' else '拉流失败')
+            lines.append(f'| `{r["host"]}` | {tag} | {r["reason"]} |')
+        lines.append('')
+
+    drop_others = [
+        r for reg in active_regions if reg['name'] != '北京电信'
+        for r in region_rejected.get(reg['name'], [])
+        if r['kind'] == 'DROP'
+    ]
+    if drop_others:
+        lines.extend([
+            '### 其余区域画质/速度淘汰节点（DROP）',
+            '',
+            '| 区域 | 节点 | 淘汰原因 |',
+            '|---|---|---|',
+        ])
+        for r in drop_others:
+            lines.append(f'| {r["region"]} | `{r["host"]}` | {r["reason"]} |')
+        lines.append('')
+
+    lines.extend([
+        '### 各区域节点初筛汇总',
+        '',
+        '| 区域 | 候选总数 | 通过入选 | 503 满载 | 拦截/失效 |',
+        '|---|---:|---:|---:|---:|',
+    ])
+    for reg in active_regions:
+        rn = reg['name']
+        total_c = region_cand_counts.get(rn, 0)
+        pass_c = len(region_live_nodes.get(rn, []))
+        t2_c = region_tier2_counts.get(rn, 0)
+        rej_c = len(region_rejected.get(rn, []))
+        lines.append(f'| {rn} | {total_c} | {pass_c} | {t2_c} | {rej_c} |')
 
     b.write_text('STATUS.md', lines)
     print('已更新 STATUS.md')
@@ -1215,13 +1353,19 @@ def main():
     print(f'\n[阶段一] 拉取 {len(active_regions)} 个运营商原盘区域模板与候选节点，开始测速与码率筛选...', flush=True)
     region_datasets = []
     region_live_nodes = {}
+    region_rejected = {}
+    region_cand_counts = {}
+    region_tier2_counts = {}
     bj_tier2 = []
 
     for reg_cfg in active_regions:
         rd = load_region_data(reg_cfg, bj_rows, matcher)
         region_datasets.append(rd)
-        live_nodes, tier2 = screen_region_hosts(rd, min_ratio=args.min_ratio, max_hosts=args.max_hosts_per_region)
+        region_cand_counts[reg_cfg['name']] = len(rd['candidates'])
+        live_nodes, tier2, rejected = screen_region_hosts(rd, min_ratio=args.min_ratio, max_hosts=args.max_hosts_per_region)
         region_live_nodes[reg_cfg['name']] = live_nodes
+        region_rejected[reg_cfg['name']] = rejected
+        region_tier2_counts[reg_cfg['name']] = len(tier2)
         if reg_cfg['name'] == '北京电信':
             bj_tier2 = tier2
 
@@ -1236,7 +1380,11 @@ def main():
 
     live_res = build_live_playlist(bj_rows, migu_rows, selected)
     bj_pub_res = build_bj_public_udpxy(bj_rows, migu_rows, region_live_nodes.get('北京电信', []), bj_tier2)
-    write_status_md(region_live_nodes, bj_tier2, selected, live_res, bj_pub_res, args.min_ratio, exit_isp, active_regions)
+    write_status_md(
+        region_live_nodes, bj_tier2, selected, live_res, bj_pub_res,
+        args.min_ratio, exit_isp, active_regions,
+        region_rejected, region_cand_counts, region_tier2_counts,
+    )
 
 
 if __name__ == '__main__':

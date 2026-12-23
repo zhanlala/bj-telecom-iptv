@@ -2,9 +2,10 @@ name: Update Live Operator Streams
 
 on:
   schedule:
-    # 北京时间每天 07:15 与 19:15 自动质检并更新
+    # 北京时间每天 07:15、13:15、23:15 自动质检并更新（错开晚高峰 503 满载时段）
     - cron: '15 23 * * *'
-    - cron: '15 11 * * *'
+    - cron: '15 5 * * *'
+    - cron: '15 15 * * *'
   workflow_dispatch:
 
 permissions:
