@@ -1,0 +1,34 @@
+# 北京电信常开设备（NAS / 飞牛 fnOS / 群晖 / 树莓派 / 迷你主机）自托管 GitHub Actions Runner 模板
+# 使用步骤详见仓库根目录 SELF_HOSTED_GUIDE.md
+#
+# 1. 在 GitHub 生成一个 Fine-grained PAT（仅授予 zhanlala/bj-telecom-iptv 的 Administration: Read & Write）
+#    或到仓库 Settings -> Actions -> Runners -> New self-hosted runner 复制临时 RUNNER_TOKEN
+# 2. 将下方 ACCESS_TOKEN 替换成你的令牌（切勿把含真实令牌的文件提交到公开仓库！）
+# 3. 执行：docker compose -f scripts/runner-docker-compose.yml up -d
+# 4. 在仓库 Settings -> Secrets and variables -> Actions -> Variables 新建变量：
+#      IPTV_RUNNER = self-hosted
+#      IPTV_EXTRA_ARGS = --telecom-only    （可选，只保留纯电信同网节点）
+
+services:
+  github-runner:
+    image: myoung34/github-runner:latest
+    container_name: bj-telecom-iptv-runner
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      REPO_URL: https://github.com/zhanlala/bj-telecom-iptv
+      RUNNER_NAME: bj-telecom-home
+      RUNNER_WORKDIR: /tmp/runner-work
+      RUNNER_SCOPE: repo
+      LABELS: self-hosted,bj-telecom
+      # 推荐使用 Fine-grained PAT（仅限本仓库 Administration 读写），长期重启不会因 1 小时 Token 过期失效
+      ACCESS_TOKEN: YOUR_GITHUB_PAT_HERE
+      # 防止在容器内误走代理，确保走北京电信直连测速
+      HTTP_PROXY: ""
+      HTTPS_PROXY: ""
+      NO_PROXY: "*"
+    volumes:
+      - runner_data:/tmp/runner-work
+
+volumes:
+  runner_data:

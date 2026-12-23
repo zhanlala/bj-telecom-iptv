@@ -19,14 +19,16 @@
 
 本仓库通过 **GitHub Actions 每天北京时间 07:15 / 19:15 自动聚合验活并更新**（最新一次检测覆盖情况见 [**STATUS.md**](STATUS.md)，也可在仓库 Actions 页面点击 `Run workflow` 随时手动刷新）。
 
-### 推荐一：免组播、普通北京电信宽带直接看（自动更新）
+### 推荐一：免组播、纯运营商原盘严选（每日 `ffprobe` 分辨率/码率/测速自动筛选）
 
-| 列表 | 说明 | 国内直连（gh-proxy） | 国内直连（EdgeOne） |
+已彻底移除画质参差不齐的杂牌公网单播，全部采用 **100% 运营商 IPTV 原盘组播转单播（北京电信优先 + 河北电信 / 北京联通 / 上海/广东/四川电信容错备份）+ 咪咕 45 台**，每日自动实测分辨率、帧率、原盘码率与连接延迟（明细见 [**STATUS.md**](STATUS.md)）：
+
+| 列表 | 说明 | 国内直连（EdgeOne，推荐） | 国内直连（gh-proxy） |
 |---|---|---|---|
-| **`unicast.m3u`**（主推） | **公网单播（多线路实测分片备份）+ 咪咕 45 台**，不挤单个 udpxy 并发，晚高峰最稳 | `https://gh-proxy.org/https://raw.githubusercontent.com/zhanlala/bj-telecom-iptv/main/unicast.m3u` | `https://edgeone.gh-proxy.org/https://raw.githubusercontent.com/zhanlala/bj-telecom-iptv/main/unicast.m3u` |
-| **`unicast.txt`** | 同上，适用于 DIYP / 影视仓 | `https://gh-proxy.org/https://raw.githubusercontent.com/zhanlala/bj-telecom-iptv/main/unicast.txt` | `https://edgeone.gh-proxy.org/https://raw.githubusercontent.com/zhanlala/bj-telecom-iptv/main/unicast.txt` |
-| **`udpxy-public.m3u`** | **北京电信公网组播转单播（全 155 台含 2026-12 新 5 省 4K）+ 咪咕 45 台**（注：公开 udpxy 节点晚高峰偶发 `503` 满载，建议与 `unicast.m3u` 搭配） | `https://gh-proxy.org/https://raw.githubusercontent.com/zhanlala/bj-telecom-iptv/main/udpxy-public.m3u` | `https://edgeone.gh-proxy.org/https://raw.githubusercontent.com/zhanlala/bj-telecom-iptv/main/udpxy-public.m3u` |
-| **`udpxy-public.txt`** | 同上，适用于 DIYP / 影视仓 | `https://gh-proxy.org/https://raw.githubusercontent.com/zhanlala/bj-telecom-iptv/main/udpxy-public.txt` | `https://edgeone.gh-proxy.org/https://raw.githubusercontent.com/zhanlala/bj-telecom-iptv/main/udpxy-public.txt` |
+| **`live.m3u`**（主推） | **100% 运营商原盘严选（每台最多 3 条高码高速线路）+ 咪咕 45 台**，杜绝 720p/假 4K 与低码压缩流 | `https://edgeone.gh-proxy.org/https://raw.githubusercontent.com/zhanlala/bj-telecom-iptv/main/live.m3u` | `https://gh-proxy.org/https://raw.githubusercontent.com/zhanlala/bj-telecom-iptv/main/live.m3u` |
+| **`live.txt`** | 同上，适用于 DIYP / 影视仓 | `https://edgeone.gh-proxy.org/https://raw.githubusercontent.com/zhanlala/bj-telecom-iptv/main/live.txt` | `https://gh-proxy.org/https://raw.githubusercontent.com/zhanlala/bj-telecom-iptv/main/live.txt` |
+| **`udpxy-public.m3u`** | **纯北京电信公网全量（全 155 台含 2026-12 新 5 省 4K + 17 个北京台）+ 咪咕 45 台**（注：公开北京电信节点晚高峰偶发 `503` 满载，日常优先用 `live.m3u`） | `https://edgeone.gh-proxy.org/https://raw.githubusercontent.com/zhanlala/bj-telecom-iptv/main/udpxy-public.m3u` | `https://gh-proxy.org/https://raw.githubusercontent.com/zhanlala/bj-telecom-iptv/main/udpxy-public.m3u` |
+| **`udpxy-public.txt`** | 同上，适用于 DIYP / 影视仓 | `https://edgeone.gh-proxy.org/https://raw.githubusercontent.com/zhanlala/bj-telecom-iptv/main/udpxy-public.txt` | `https://gh-proxy.org/https://raw.githubusercontent.com/zhanlala/bj-telecom-iptv/main/udpxy-public.txt` |
 
 > 备选线路：将前缀替换为 `https://cdn.jsdelivr.net/gh/zhanlala/bj-telecom-iptv@main/`（jsDelivr CDN，更新最多缓存 1 天）或 `https://raw.githubusercontent.com/zhanlala/bj-telecom-iptv/main/`（GitHub 源地址）。
 
@@ -79,22 +81,25 @@ python build.py --check-migu       # 批量检查 45 个咪咕频道是否可播
 仅依赖 Python 3 标准库，无需 `pip install` 第三方包：
 
 ```bash
-python update_live.py              # 聚合多上游、真实分片验活并更新 unicast.* / udpxy-public.* / STATUS.md
+python update_live.py              # 运营商原盘两阶段质检（ffprobe 分辨率/PCR 码率/测速）并更新 live.* / udpxy-public.* / STATUS.md
 python update_live.py --sync-migu  # 同时从 zhanlala/migu-iptv 同步最新咪咕频道表
 python build.py                    # 重新生成本地组播 multicast / udpxy / multicast-alt（.m3u & .txt）
 python build.py --no-carousel      # 剔除 33 个轮播台（输出 custom.m3u / custom.txt）
 python build.py --no-migu          # 仅生成北京电信 155 台
 ```
 
-- **GitHub Actions 自动更新**：[`.github/workflows/update-live.yml`](.github/workflows/update-live.yml) 每天北京时间 **07:15** 和 **19:15** 自动运行 `python update_live.py --sync-migu`，使用仓库自带 `GITHUB_TOKEN`（无需配置额外 Secret），仅在列表有实质更新时自动提交推送。也可在仓库 `Actions` 页面点击 `Run workflow` 随时手动更新。
-- **最新状态**：查看 [STATUS.md](STATUS.md)。
+- **GitHub Actions 自动更新**：[`.github/workflows/update-live.yml`](.github/workflows/update-live.yml) 每天北京时间 **07:15** 和 **19:15** 自动运行，调用 `ffprobe` + MPEG-TS PCR 精确测算每条流的分辨率、帧率、原盘码率与连接速度，剔除假 4K、低码标清和卡顿节点，并自动提交推送。也可在仓库 `Actions` 页面点击 `Run workflow` 随时手动刷新。
+- **北京电信本地实测 / 自托管 Runner**：如果想直接在北京电信真实宽带环境测速筛选（支持纯电信同网 `--telecom-only`），请见 [**SELF_HOSTED_GUIDE.md**](SELF_HOSTED_GUIDE.md)，配套脚本：
+  - [`scripts/bj_local_test.sh`](scripts/bj_local_test.sh)：Linux / NAS / 树莓派 / Termux 一键北京电信本地实测与推送
+  - [`scripts/bj_local_test.ps1`](scripts/bj_local_test.ps1)：Windows PowerShell 一键实测与推送
+  - [`scripts/runner-docker-compose.yml`](scripts/runner-docker-compose.yml)：NAS / 迷你主机一键部署自托管 GitHub Actions Runner
+- **每日实测质检报表**：查看 [STATUS.md](STATUS.md)。
 
 ## 参考来源与 2026-12 更新说明
 
 - 咪咕直播列表与检测逻辑：[zhanlala/migu-iptv](https://github.com/zhanlala/migu-iptv)（2026-12-01）
 - 北京电信组播基准：[microjo/CT-BeijingIPTV-List](https://github.com/microjo/CT-BeijingIPTV-List)（2026-06-21）
-- 北京电信公网 udpxy 聚合来源：[Wind5170/IPTV](https://github.com/Wind5170/IPTV)、[q1017673817/iptvz](https://github.com/q1017673817/iptvz)、[xcpab/iptvzu](https://github.com/xcpab/iptvzu)、[adminouyang/231006](https://github.com/adminouyang/231006)
-- 公网单播聚合来源：[lorisffs/hebei-telecom-iptv](https://github.com/lorisffs/hebei-telecom-iptv)、[gchust/iptv-daily](https://github.com/gchust/iptv-daily)、[adminouyang/231006](https://github.com/adminouyang/231006)、[vbskycn/iptv](https://github.com/vbskycn/iptv)
+- 运营商原盘组播转单播节点与模板来源：[Wind5170/IPTV](https://github.com/Wind5170/IPTV)、[q1017673817/iptvz](https://github.com/q1017673817/iptvz)、[xcpab/iptvzu](https://github.com/xcpab/iptvzu)、[adminouyang/231006](https://github.com/adminouyang/231006)
 - 组播交叉核验：[xisohi/CHINA-IPTV](https://github.com/xisohi/CHINA-IPTV)、[zqs1qiwan/laobaitv](https://github.com/zqs1qiwan/laobaitv)
 
 **相比 `microjo/CT-BeijingIPTV-List`（2026-06-21）的主要变动**：

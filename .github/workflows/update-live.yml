@@ -1,8 +1,8 @@
-name: Update Live Unicast & Public UDPXY
+name: Update Live Operator Streams
 
 on:
   schedule:
-    # 北京时间每天 07:15 与 19:15 自动更新
+    # 北京时间每天 07:15 与 19:15 自动质检并更新
     - cron: '15 23 * * *'
     - cron: '15 11 * * *'
   workflow_dispatch:
@@ -16,7 +16,8 @@ concurrency:
 
 jobs:
   update:
-    runs-on: ubuntu-latest
+    # 默认在 GitHub 云端 ubuntu-latest 运行；在仓库 Variables 设置 IPTV_RUNNER=self-hosted 即可无缝切到北京电信本地设备
+    runs-on: ${{ vars.IPTV_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 15
     env:
       TZ: Asia/Shanghai
@@ -25,13 +26,38 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Python
+      - name: Set up Python (cloud runner only)
+        if: ${{ (vars.IPTV_RUNNER || 'ubuntu-latest') == 'ubuntu-latest' }}
         uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
-      - name: Refresh unicast, public udpxy and migu playlists
-        run: python update_live.py --sync-migu
+      - name: Ensure ffprobe is available
+        run: |
+          if ! command -v ffprobe >/dev/null 2>&1; then
+            if command -v sudo >/dev/null 2>&1 && sudo -n true 2>/dev/null && command -v apt-get >/dev/null 2>&1; then
+              sudo apt-get update -qq
+              sudo apt-get install -y -qq ffmpeg
+            else
+              echo "ffprobe not found and passwordless sudo unavailable; falling back to pure-Python MPEG-TS PCR bitrate parser."
+            fi
+          fi
+          command -v ffprobe >/dev/null 2>&1 && ffprobe -version | head -n 1 || true
+
+      - name: Probe operator streams (ffprobe resolution/fps + PCR bitrate + speed)
+        env:
+          RUNNER_TARGET: ${{ vars.IPTV_RUNNER || 'ubuntu-latest' }}
+          EXTRA_ARGS: ${{ vars.IPTV_EXTRA_ARGS || '' }}
+        run: |
+          PY_BIN="$(command -v python3 || command -v python)"
+          if [ "$RUNNER_TARGET" = "ubuntu-latest" ]; then
+            MIN_RATIO="0.30"
+          else
+            MIN_RATIO="0.75"
+          fi
+          echo "Running on $RUNNER_TARGET with --min-ratio $MIN_RATIO $EXTRA_ARGS"
+          # shellcheck disable=SC2086
+          "$PY_BIN" update_live.py --sync-migu --min-ratio "$MIN_RATIO" $EXTRA_ARGS
 
       - name: Commit and push if updated
         run: |
@@ -41,10 +67,10 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add unicast.m3u unicast.txt udpxy-public.m3u udpxy-public.txt STATUS.md migu_channels.txt multicast.m3u multicast.txt udpxy.m3u udpxy.txt multicast-alt.m3u multicast-alt.txt
+          git add live.m3u live.txt udpxy-public.m3u udpxy-public.txt STATUS.md migu_channels.txt multicast.m3u multicast.txt udpxy.m3u udpxy.txt multicast-alt.m3u multicast-alt.txt
           if git diff --cached --quiet; then
             echo "No staged changes to commit."
             exit 0
           fi
-          git commit -m "chore: auto-update unicast & public udpxy playlists ($(date '+%Y-%m-%d %H:%M CST'))"
+          git commit -m "chore: auto-update verified operator playlists ($(date '+%Y-%m-%d %H:%M CST'))"
           git push
