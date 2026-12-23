@@ -17,30 +17,30 @@
 
 ## 订阅地址（国内直连）
 
-仓库默认提供三套列表，每套均有 `.m3u`（TiviMate、Kodi、APTV、PotPlayer 等）和 `.txt`（DIYP、影视仓等）格式：
+本仓库通过 **GitHub Actions 每天北京时间 07:15 / 19:15 自动聚合验活并更新**（最新一次检测覆盖情况见 [**STATUS.md**](STATUS.md)，也可在仓库 Actions 页面点击 `Run workflow` 随时手动刷新）。
+
+### 推荐一：免组播、普通北京电信宽带直接看（自动更新）
+
+| 列表 | 说明 | 国内直连（gh-proxy） | 国内直连（EdgeOne） |
+|---|---|---|---|
+| **`unicast.m3u`**（主推） | **公网单播（多线路实测分片备份）+ 咪咕 45 台**，不挤单个 udpxy 并发，晚高峰最稳 | `https://gh-proxy.org/https://raw.githubusercontent.com/zhanlala/bj-telecom-iptv/main/unicast.m3u` | `https://edgeone.gh-proxy.org/https://raw.githubusercontent.com/zhanlala/bj-telecom-iptv/main/unicast.m3u` |
+| **`unicast.txt`** | 同上，适用于 DIYP / 影视仓 | `https://gh-proxy.org/https://raw.githubusercontent.com/zhanlala/bj-telecom-iptv/main/unicast.txt` | `https://edgeone.gh-proxy.org/https://raw.githubusercontent.com/zhanlala/bj-telecom-iptv/main/unicast.txt` |
+| **`udpxy-public.m3u`** | **北京电信公网组播转单播（全 155 台含 2026-12 新 5 省 4K）+ 咪咕 45 台**（注：公开 udpxy 节点晚高峰偶发 `503` 满载，建议与 `unicast.m3u` 搭配） | `https://gh-proxy.org/https://raw.githubusercontent.com/zhanlala/bj-telecom-iptv/main/udpxy-public.m3u` | `https://edgeone.gh-proxy.org/https://raw.githubusercontent.com/zhanlala/bj-telecom-iptv/main/udpxy-public.m3u` |
+| **`udpxy-public.txt`** | 同上，适用于 DIYP / 影视仓 | `https://gh-proxy.org/https://raw.githubusercontent.com/zhanlala/bj-telecom-iptv/main/udpxy-public.txt` | `https://edgeone.gh-proxy.org/https://raw.githubusercontent.com/zhanlala/bj-telecom-iptv/main/udpxy-public.txt` |
+
+> 备选线路：将前缀替换为 `https://cdn.jsdelivr.net/gh/zhanlala/bj-telecom-iptv@main/`（jsDelivr CDN，更新最多缓存 1 天）或 `https://raw.githubusercontent.com/zhanlala/bj-telecom-iptv/main/`（GitHub 源地址）。
+
+### 推荐二：已开通北京电信 IPTV 组播专网（自家局域网用）
 
 - **`multicast.m3u` / `.txt`**：纯组播 `rtp://225.1.8.x:port` + 咪咕 45 台（适合 `rtp2httpd` 规则替换或支持内置 udpxy 前缀的播放器）
 - **`udpxy.m3u` / `.txt`**：`http://192.168.1.1:4022/rtp/225.1.8.x:port` + 咪咕 45 台（OpenWrt `udpxy`/`rtp2httpd` 常见默认地址）
 - **`multicast-alt.m3u` / `.txt`**：备用网段 `rtp://225.1.0-1.x:port`（`重温经典` 回退至 `225.1.8.39:8002`）+ 咪咕 45 台
 
-### 主推：`multicast.m3u`（纯组播 + 咪咕）
-
-| 线路 | 地址 | 说明 |
+| 文件 | 国内直连（gh-proxy） | 国内直连（EdgeOne） |
 |---|---|---|
-| EdgeOne 代理（推荐） | `https://edgeone.gh-proxy.org/https://raw.githubusercontent.com/zhanlala/bj-telecom-iptv/main/multicast.m3u` | 国内直连快，同步无缓存延迟 |
-| gh-proxy | `https://gh-proxy.org/https://raw.githubusercontent.com/zhanlala/bj-telecom-iptv/main/multicast.m3u` | 国内直连备选，同步无缓存延迟 |
-| jsDelivr CDN | `https://cdn.jsdelivr.net/gh/zhanlala/bj-telecom-iptv@main/multicast.m3u` | 国内稳定（更新后最多缓存 1 天；备选 `fastly.jsdelivr.net`） |
-| GitHub Raw | `https://raw.githubusercontent.com/zhanlala/bj-telecom-iptv/main/multicast.m3u` | 源地址 |
-
-### 其他格式国内直连（以 EdgeOne 为例，替换前缀即可切换其他线路）
-
-| 文件 | 地址 |
-|---|---|
-| `udpxy.m3u` | `https://edgeone.gh-proxy.org/https://raw.githubusercontent.com/zhanlala/bj-telecom-iptv/main/udpxy.m3u` |
-| `multicast-alt.m3u` | `https://edgeone.gh-proxy.org/https://raw.githubusercontent.com/zhanlala/bj-telecom-iptv/main/multicast-alt.m3u` |
-| `multicast.txt` | `https://edgeone.gh-proxy.org/https://raw.githubusercontent.com/zhanlala/bj-telecom-iptv/main/multicast.txt` |
-| `udpxy.txt` | `https://edgeone.gh-proxy.org/https://raw.githubusercontent.com/zhanlala/bj-telecom-iptv/main/udpxy.txt` |
-| `multicast-alt.txt` | `https://edgeone.gh-proxy.org/https://raw.githubusercontent.com/zhanlala/bj-telecom-iptv/main/multicast-alt.txt` |
+| `multicast.m3u` | `https://gh-proxy.org/https://raw.githubusercontent.com/zhanlala/bj-telecom-iptv/main/multicast.m3u` | `https://edgeone.gh-proxy.org/https://raw.githubusercontent.com/zhanlala/bj-telecom-iptv/main/multicast.m3u` |
+| `udpxy.m3u` | `https://gh-proxy.org/https://raw.githubusercontent.com/zhanlala/bj-telecom-iptv/main/udpxy.m3u` | `https://edgeone.gh-proxy.org/https://raw.githubusercontent.com/zhanlala/bj-telecom-iptv/main/udpxy.m3u` |
+| `multicast-alt.m3u` | `https://gh-proxy.org/https://raw.githubusercontent.com/zhanlala/bj-telecom-iptv/main/multicast-alt.m3u` | `https://edgeone.gh-proxy.org/https://raw.githubusercontent.com/zhanlala/bj-telecom-iptv/main/multicast-alt.m3u` |
 
 M3U 头部已内置双 EPG：`https://epg.112114.xyz/pp.xml.gz` 和 `http://epg.51zmt.top:8000/e.xml.gz`。
 
@@ -74,22 +74,28 @@ python build.py --check-migu       # 批量检查 45 个咪咕频道是否可播
 
 > 提示：`特色` 分组中的 4 个 `睛彩*(组播)` 走北京电信本地组播，无需改 hosts；`咪咕` 分组中的同名频道走移动 HLS，两者互为备份。
 
-## 维护脚本
+## 自动更新与维护脚本
 
-仅依赖 Python 标准库：
+仅依赖 Python 3 标准库，无需 `pip install` 第三方包：
 
 ```bash
-python build.py                    # 重新生成 multicast / udpxy / multicast-alt（.m3u & .txt）
-python build.py --sync-migu        # 从 zhanlala/migu-iptv 同步最新咪咕频道表并重新生成
+python update_live.py              # 聚合多上游、真实分片验活并更新 unicast.* / udpxy-public.* / STATUS.md
+python update_live.py --sync-migu  # 同时从 zhanlala/migu-iptv 同步最新咪咕频道表
+python build.py                    # 重新生成本地组播 multicast / udpxy / multicast-alt（.m3u & .txt）
 python build.py --no-carousel      # 剔除 33 个轮播台（输出 custom.m3u / custom.txt）
 python build.py --no-migu          # 仅生成北京电信 155 台
 ```
+
+- **GitHub Actions 自动更新**：[`.github/workflows/update-live.yml`](.github/workflows/update-live.yml) 每天北京时间 **07:15** 和 **19:15** 自动运行 `python update_live.py --sync-migu`，使用仓库自带 `GITHUB_TOKEN`（无需配置额外 Secret），仅在列表有实质更新时自动提交推送。也可在仓库 `Actions` 页面点击 `Run workflow` 随时手动更新。
+- **最新状态**：查看 [STATUS.md](STATUS.md)。
 
 ## 参考来源与 2026-12 更新说明
 
 - 咪咕直播列表与检测逻辑：[zhanlala/migu-iptv](https://github.com/zhanlala/migu-iptv)（2026-12-01）
 - 北京电信组播基准：[microjo/CT-BeijingIPTV-List](https://github.com/microjo/CT-BeijingIPTV-List)（2026-06-21）
-- 2026-12 增量与交叉核验：[xcpab/iptvzu](https://github.com/xcpab/iptvzu)（2026-12-04）、[xisohi/CHINA-IPTV](https://github.com/xisohi/CHINA-IPTV)（2026-08-17）、[zqs1qiwan/laobaitv](https://github.com/zqs1qiwan/laobaitv)（2026-12-15）
+- 北京电信公网 udpxy 聚合来源：[Wind5170/IPTV](https://github.com/Wind5170/IPTV)、[q1017673817/iptvz](https://github.com/q1017673817/iptvz)、[xcpab/iptvzu](https://github.com/xcpab/iptvzu)、[adminouyang/231006](https://github.com/adminouyang/231006)
+- 公网单播聚合来源：[lorisffs/hebei-telecom-iptv](https://github.com/lorisffs/hebei-telecom-iptv)、[gchust/iptv-daily](https://github.com/gchust/iptv-daily)、[adminouyang/231006](https://github.com/adminouyang/231006)、[vbskycn/iptv](https://github.com/vbskycn/iptv)
+- 组播交叉核验：[xisohi/CHINA-IPTV](https://github.com/xisohi/CHINA-IPTV)、[zqs1qiwan/laobaitv](https://github.com/zqs1qiwan/laobaitv)
 
 **相比 `microjo/CT-BeijingIPTV-List`（2026-06-21）的主要变动**：
 - **新增 5 个 2026-12-18 开播省级卫视 4K**：贵州卫视4K（`225.1.8.107:3007`）、辽宁卫视4K（`225.1.8.113:3008`）、重庆卫视4K（`225.1.8.114:3009`）、江西卫视4K（`225.1.8.115:3010`）、天津卫视4K（`225.1.8.117:3011`），及对应 `225.1.1.105–109` 备用地址。

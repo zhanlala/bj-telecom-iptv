@@ -1,0 +1,50 @@
+name: Update Live Unicast & Public UDPXY
+
+on:
+  schedule:
+    # 北京时间每天 07:15 与 19:15 自动更新
+    - cron: '15 23 * * *'
+    - cron: '15 11 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TZ: Asia/Shanghai
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Refresh unicast, public udpxy and migu playlists
+        run: python update_live.py --sync-migu
+
+      - name: Commit and push if updated
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add unicast.m3u unicast.txt udpxy-public.m3u udpxy-public.txt STATUS.md migu_channels.txt multicast.m3u multicast.txt udpxy.m3u udpxy.txt multicast-alt.m3u multicast-alt.txt
+          if git diff --cached --quiet; then
+            echo "No staged changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: auto-update unicast & public udpxy playlists ($(date '+%Y-%m-%d %H:%M CST'))"
+          git push
