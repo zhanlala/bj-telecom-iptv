@@ -375,11 +375,11 @@ def verify_unicast_url(url, timeout=5.0):
                 return True, ms, f'hls {len(chunk)}B {ms}ms'
             return False, ms, f'bad seg {len(chunk)}B'
 
-        # 直连流（TS / FLV）
+        # 直连流（仅接受实时 TS / FLV 流，拒绝静态 MP4 点播/占位视频）
         ms = int((time.time() - t0) * 1000)
-        if len(first) >= 8192 and is_valid_media_chunk(first):
+        if len(first) >= 8192 and (first[:3] == b'FLV' or (first[0:1] == b'G' and first[188:189] == b'G')):
             return True, ms, f'stream {len(first)}B {ms}ms'
-        return False, ms, f'non-media {len(first)}B'
+        return False, ms, f'non-live {len(first)}B'
     except Exception as e:
         return False, 9999, str(e)[:40]
 
@@ -409,10 +409,11 @@ def update_unicast(bj_rows, migu_rows, max_per_channel=3, max_cands_per_channel=
             matched = 0
             for raw_name, stream_url in items:
                 low = stream_url.lower()
-                # 排除组播/udpxy/纯 IPv6 字面量/静态非视频文件
+                # 排除组播/udpxy/纯 IPv6 字面量/静态点播与非视频文件
                 if any(bad in low for bad in ('/rtp/', '/udp/', 'rtp://', 'udp://', 'http://[', 'https://[')):
                     continue
-                if low.endswith(('.jpg', '.png', '.mp3', '.html')):
+                url_path = urllib.parse.urlsplit(low).path
+                if url_path.endswith(('.mp4', '.mkv', '.avi', '.mov', '.webm', '.jpg', '.png', '.mp3', '.html')):
                     continue
                 target = matcher.match(raw_name)
                 if not target:
@@ -488,11 +489,12 @@ def update_unicast(bj_rows, migu_rows, max_per_channel=3, max_cands_per_channel=
             'upstream_stats': upstream_stats,
         }
 
-    # 按 4K -> 咪咕 -> 赛事 -> 央视 -> 北京 -> 卫视 -> 特色 顺序组装
+    # 按 4K -> 咪咕 -> 赛事 -> 央视 -> 北京 -> 卫视 -> 特色 顺序组装（全局 URL 去重）
     uhd_4k = []
     regular = []
     group_ch_counts = Counter()
     group_route_counts = Counter()
+    global_used_urls = set()
 
     for ch in bj_rows:
         if ch['group'] == '轮播':
@@ -500,10 +502,18 @@ def update_unicast(bj_rows, migu_rows, max_per_channel=3, max_cands_per_channel=
         routes = selected.get(ch['name'])
         if not routes:
             continue
+        dedup_routes = []
+        for ms, u in routes:
+            if u in global_used_urls:
+                continue
+            global_used_urls.add(u)
+            dedup_routes.append((ms, u))
+        if not dedup_routes:
+            continue
         group_ch_counts[ch['group']] += 1
-        group_route_counts[ch['group']] += len(routes)
+        group_route_counts[ch['group']] += len(dedup_routes)
         target_bucket = uhd_4k if ch['group'] == '4K' else regular
-        for _, u in routes:
+        for _, u in dedup_routes:
             target_bucket.append({
                 'group': ch['group'],
                 'name': ch['name'],
